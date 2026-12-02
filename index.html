@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nona's Quiz 💗</title>
+<style>
+:root{--pink:#ff72ad;--deep:#8e174d;--pale:#fff0f6}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#5b1237,#170914 72%);font-family:Tahoma,Arial,sans-serif;color:#5b1737;min-height:100vh;padding:18px}.wrap{max-width:620px;margin:auto}.panel{background:#fff7fb;border:3px solid #ffacd0;border-radius:26px;padding:22px;box-shadow:0 12px 35px #0007}.hero{text-align:center}.hero h1{font-size:clamp(34px,9vw,54px);color:#ed4c98;text-shadow:2px 3px #ffd1e4;margin:6px}.hero p{margin:8px}.photo{width:100%;max-height:360px;object-fit:cover;border-radius:18px;border:4px solid #ff9bc5;margin:12px 0}.btn{border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(135deg,#ff5da4,#e92f83);color:white;font-size:18px;font-weight:bold;cursor:pointer;margin-top:12px}.btn:disabled{opacity:.5}.question{font-size:22px;font-weight:bold;line-height:1.7;margin:8px 0 18px}.choice{display:block;width:100%;text-align:right;background:white;border:2px solid #ffc0da;border-radius:16px;padding:14px;margin:10px 0;font-size:18px;color:#632143;cursor:pointer}.choice:active{transform:scale(.99)}.feedback{min-height:32px;text-align:center;color:#d51c70;font-weight:bold;font-size:20px}.small{color:#9c5275}.hide{display:none}.letter{white-space:pre-line;line-height:2;font-size:17px;background:#fff;border:2px dashed #ff8dbd;border-radius:18px;padding:18px;margin-top:15px}.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.photos img{width:100%;height:180px;object-fit:cover;border-radius:16px;border:3px solid #ff9bc5}.score{font-size:42px;color:#ed4c98;font-weight:bold;text-align:center}.endline{text-align:center;font-size:28px;font-weight:bold;color:#d92d83;padding:18px 6px}.topline{text-align:center;color:#fff0f6;margin:0 0 14px}
+</style></head>
+<body><div class="wrap"><p class="topline">💗 لعبة حب مخصوصة ليك 💗</p>
+<section id="start" class="panel hero"><h1>Nona's Quiz 🎀</h1><p>How well do you know me? 💕</p><img class="photo" src="couple.jpg" alt="صورتنا سوا"><p>يلا نشوف تعرفني قد إيه؟ 🥹</p><button class="btn" onclick="begin()">Start Quiz 💗</button></section>
+<section id="game" class="panel hide"><div class="small" id="progress"></div><div class="question" id="qtext"></div><div id="choices"></div><div class="feedback" id="feedback"></div></section>
+<section id="result" class="panel hide hero"><h1>كامل يا حبيبي! 💗</h1><div class="score">10 / 10 🏆</div><div class="photos"><img src="couple.jpg" alt="صورتنا"><img src="hands.jpg" alt="صورتنا التانية"></div><div class="letter">كوووووتي وصلت للمرحله الاخيره وهيا المسدج بتاعتى انا طبعا كل مره ببعتلك مسدج دايركت المره دييي انت اللى وصلتلها بايدك ىعرفس خدت كام مره طظ فيك😅بس بحبك وانت عندي اغلي ما ف الدنيا انت عارف ان عسان اعمل جو اللينك وكدا يعنى خد وقت اد ايي رهيب😅بس فداك اهم حاجه كل حاجه جديده معاك واحساسى وانا بعمله ليك مبسوطه♥️🫶🏻
+يا حبيبي يا كل حياتي
+بص انا عارفة ان الكلام قليل اوي على اللي جوايا ليك بس انا عايزة اقولك اني بحبك حب عمري ما حبيته لحد في الدنيا حب كبير اوي اكبر من كلام الدنيا كله
+انت الراجل اللي بتمناه ف حياتى وعمرى كله بجد انت الحلم اللي نفسي يتحقق، انت الأمان اللي بدور عليه طول عمري لقيته في حضنك انت وبس♥️🦕
+لما بكون زعلانة كلمة واحدة منك بتنسيني الدنيا كلها ولما بكون مبسوطة اول واحد بيجي في بالي هو انت علشان افرح معاك
+ضحكتك عندي بالدنيا واللع وصوتك بيطمن قلبي وعيونك انا بدوب فيهم كل يوم اكتر من اليوم اللي قبله.
+انا مش عايزة حاجة من الدنيا غيرك انت ولا عايزة غير اني افضل جنبك طول العمر، نكبر سوا ونعجز سوا وايدينا في ايدين بعض.
+انت مش مجرد حبيب، انت روحي اللي عايشة بيها من غيرك انا ولا حاجة.
+خليك عارف انك مهما بعدت ومهما حصل، هتفضل اغلى واحن واطيب حد في قلبي وعمري ما هحب حد قدك ربنا يخليك ليا يحياتى ♥️🫶🏻</div><div class="endline">B7bk ya 7asomy🦕♥️</div></section>
+</div>
+<script>
+const questions=[
+{q:'إيه أكتر أكلة بحبها؟',a:['برجر','بيتزا','شاورما'],c:[1]},
+{q:'لو جيت في يوم وقلتلك تعبانة ومش قادرة أعمل أكل، هتعمل إيه؟',a:['أنا جعان قومي اعملي أي حاجة','ارتاحي وهنطلب أكل ❤️','هعمل أنا وناكل سوا ❤️','هروح آكل عند ماما وأسيبك'],c:[1,2]},
+{q:'لو اتخانقنا قبل ما ننام، هتعمل إيه؟',a:['تنام عادي','تصالحني ❤️','تنساني أبداً أنا','تفضل تتخانق'],c:[1]},
+{q:'لو أنا تعبانة ومحتاجة اهتمام؟',a:['تجيبيلي دوا وتقولي','تفضل جنبي ❤️'],c:[1]},
+{q:'لو معاك فلوس تكفي هدية واحدة ليا، هتختار إيه؟',a:['برفان','حاجة رومانسية فيها ذكرى لينا ❤️','هدية عادية'],c:[1]},
+{q:'لو عندي يوم وحش، إيه أكتر حاجة هحتاجها منك؟',a:['تسمعني وتطمني ❤️','تسيبني لوحدي','تغير الموضوع'],c:[0]},
+{q:'إيه أكتر حاجة ممكن تزعلني منك؟',a:['إنك تتجاهلني ❤️','إنك تهزر معايا','إنك تسأل عليا'],c:[0]},
+{q:'لو كنت زعلانة، إيه أكتر حاجة هتعملها؟',a:['تحضني وتسمعني ❤️','تضحك عليا','تسيبني لحد ما أخلص عياط'],c:[0]},
+{q:'إيه أكتر حاجة بتشدني في ملامحك؟',a:['عيونك','شفايفك ❤️','شنبك'],c:[1]},
+{q:'بتحبني قد إيه؟',a:['بحبك','بحبك أوي','بحبك أوي وموت فيكي ❤️'],c:[2]}
+];
+let current=0;function begin(){document.getElementById('start').classList.add('hide');document.getElementById('game').classList.remove('hide');showQ()}
+function showQ(){let q=questions[current];document.getElementById('progress').textContent=`السؤال ${current+1} من 10`;document.getElementById('qtext').textContent=q.q;document.getElementById('feedback').textContent='';let box=document.getElementById('choices');box.innerHTML='';q.a.forEach((v,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=v;b.onclick=()=>answer(i);box.appendChild(b)})}
+function answer(i){let q=questions[current];if(!q.c.includes(i)){document.getElementById('feedback').textContent='طظ فيك 😂 حاول تاني';return}current++;if(current===questions.length){document.getElementById('game').classList.add('hide');document.getElementById('result').classList.remove('hide')}else showQ()}
+</script></body></html>
