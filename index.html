@@ -11,7 +11,7 @@ h1{color:var(--deep);margin:8px 0 14px}.sub{color:#9b5273}.hero{width:100%;max-h
 @media(max-width:420px){.wrap{padding:16px}.mapgrid{gap:8px}.station{padding:8px}.station img{height:105px}}
 </style></head>
 <body><main class="wrap">
-<section id="start"><h1>Nona's Quiz 💗</h1><p class="sub">يلا نشوف فاكرني قد إيه؟ 🥹</p><img class="hero" src="start-cover.png" alt="صورة البداية الأصلية"><button class="btn" onclick="begin()">يلا نبدأ 💗</button></section>
+<section id="start"><h1>Nona's Quiz 💗</h1><p class="sub">يلا نشوف فاكرني قد إيه؟ 🥹</p><img class="hero" src="Nona’s Romantic Night Quiz.png" alt="صورة البداية الجديدة"><button class="btn" onclick="begin()">يلا نبدأ 💗</button></section>
 <section id="quiz" class="hidden"><h1>سؤال <span id="num">1</span> من 16</h1><div class="progress"><div class="bar" id="bar"></div></div><h2 id="question"></h2><div class="choices" id="choices"></div><div class="msg" id="feedback"></div></section>
 <section id="map" class="hidden"><h1>خريطة ذكرياتنا 🗺️💗</h1><p>كل محطة وراها ذكرى حلوة لينا</p><img class="hero" src="memories-map.png" alt="خريطة ذكرياتنا"> <div class="mapgrid">
 <div class="station" onclick="showMemory(0)"><img src="station-1-ruby.png" alt="حفلة روبي"><b>🎤 حفلة روبي – مارينا دلتا</b></div>
@@ -22,7 +22,7 @@ h1{color:var(--deep);margin:8px 0 14px}.sub{color:#9b5273}.hero{width:100%;max-h
 <section id="memory" class="hidden"><h1 id="memoryTitle"></h1><img id="memoryImage" class="memory-img" src="" alt="ذكرى"><p id="memoryCaption"></p><button class="btn" onclick="backMap()">رجوع للخريطة</button></section>
 <section id="gift" class="hidden"><h1>مستعد لهديتك؟ 🎀</h1><div class="gift">🎁</div><p>الهدية مستنياك يا حبيبي</p><button class="btn" onclick="countdown()">افتح هديتك يا حبيبي 🎁</button><div id="count" class="hidden"></div></section>
 <section id="videoPage" class="hidden"><h1>مفاجأتك 💗</h1><video id="giftVideo" src="Snapchat-34717589.mp4" controls playsinline preload="metadata" onended="showEnding()"></video><button class="btn" onclick="showEnding()">كمّل للنهاية</button></section>
-<section id="ending" class="hidden"><img class="hero" src="ending-photo.png" alt="صورة النهاية الأصلية"><audio controls preload="metadata"><source src="Bahebak Bamoot Feek(MP3_160K).mp3" type="audio/mpeg"></audio></section>
+<section id="ending" class="hidden"><img class="hero" src="1796272339005.jpg" alt="صورة النهاية الجديدة"><audio controls preload="metadata"><source src="Bahebak Bamoot Feek(MP3_160K).mp3" type="audio/mpeg"></audio></section>
 </main>
 <script>
 const questions=[
@@ -60,3 +60,4 @@ function goGift(){show('gift')}
 function countdown(){let el=document.getElementById('count');el.classList.remove('hidden');let n=5;el.textContent=n;const timer=setInterval(()=>{n--;if(n>0)el.textContent=n;else{clearInterval(timer);show('videoPage');let v=document.getElementById('giftVideo');v.currentTime=0;v.play().catch(()=>{})}},1000)}
 function showEnding(){let v=document.getElementById('giftVideo');v.pause();show('ending')}
 </script></body></html>
+
