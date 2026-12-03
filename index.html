@@ -1,510 +1,64 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nona's Quiz 💗</title>
-
 <style>
-:root{
-  --pink:#ff72ad;
-  --deep:#8e174d;
-  --pale:#fff0f6;
-}
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  background:radial-gradient(circle at top,#5b1237,#170914 72%);
-  font-family:Tahoma,Arial,sans-serif;
-  color:#5b1737;
-  min-height:100vh;
-  padding:18px;
-}
-.wrap{max-width:650px;margin:auto}
-
-.panel{
-  background:#fff7fb;
-  border:3px solid #ffacd0;
-  border-radius:26px;
-  padding:22px;
-  box-shadow:0 12px 35px #0007;
-}
-.hero{text-align:center}
-
-.hero h1{
-  font-size:clamp(34px,9vw,54px);
-  color:#ed4c98;
-  text-shadow:2px 3px #ffd1e4;
-  margin:6px;
-}
-
-.photo{
-  width:100%;
-  max-height:360px;
-  object-fit:cover;
-  border-radius:18px;
-  border:4px solid #ff9bc5;
-  margin:12px 0;
-}
-
-.btn{
-  border:0;
-  border-radius:999px;
-  padding:14px 24px;
-  background:linear-gradient(135deg,#ff5da4,#e92f83);
-  color:white;
-  font-size:18px;
-  font-weight:bold;
-  cursor:pointer;
-  margin-top:12px;
-}
-
-.question{
-  font-size:22px;
-  font-weight:bold;
-  line-height:1.7;
-  margin:8px 0 18px;
-}
-
-.choice{
-  display:block;
-  width:100%;
-  text-align:right;
-  background:white;
-  border:2px solid #ffc0da;
-  border-radius:16px;
-  padding:14px;
-  margin:10px 0;
-  font-size:18px;
-  color:#632143;
-  cursor:pointer;
-}
-
-.choice:active{background:#ffe4f0}
-
-.feedback{
-  min-height:32px;
-  text-align:center;
-  color:#d51c70;
-  font-weight:bold;
-  font-size:20px;
-  margin-top:12px;
-}
-
-.small{color:#9c5275}
-.hide{display:none}
-
-.score{
-  font-size:42px;
-  color:#ed4c98;
-  font-weight:bold;
-  text-align:center;
-  margin:12px 0;
-}
-
-.topline{
-  text-align:center;
-  color:#fff0f6;
-  margin:0 0 14px;
-}
-
-.final-photos{
-  display:flex;
-  gap:10px;
-  margin:18px 0;
-}
-
-.final-photos img{
-  width:50%;
-  height:230px;
-  object-fit:cover;
-  border-radius:16px;
-  border:3px solid #ff9bc5;
-}
-
-.love-message{
-  background:#fff0f6;
-  border:2px solid #ffc0da;
-  border-radius:20px;
-  padding:18px;
-  text-align:right;
-  line-height:2;
-  font-size:17px;
-  white-space:pre-line;
-  max-height:420px;
-  overflow-y:auto;
-}
-
-.love-message .last{
-  text-align:center;
-  color:#e92f83;
-  font-weight:bold;
-  font-size:20px;
-}
-
-.music{
-  margin-top:22px;
-  padding:18px;
-  background:#ffe4f0;
-  border:2px solid #ffacd0;
-  border-radius:20px;
-}
-
-.music button{
-  border:0;
-  border-radius:50px;
-  padding:13px 25px;
-  background:linear-gradient(135deg,#ff5da4,#e92f83);
-  color:white;
-  font-size:18px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-.music p{
-  color:#8e174d;
-  font-weight:bold;
-}
-
-@media(max-width:420px){
-  .final-photos img{height:165px}
-  .love-message{font-size:16px}
-}
-</style>
-</head>
-
-<body>
-<div class="wrap">
-
-<p class="topline">💗 لعبة حب مخصوصة ليك 💗</p>
-
-<section id="start" class="panel hero">
-  <h1>Nona's Quiz 🎀</h1>
-
-  <img class="photo"
-       src="file_00000000d1008210ad6effe2c5100b71.png"
-       alt="صورتنا سوا">
-
-  <button class="btn" onclick="begin()">
-    Start Quiz 💗
-  </button>
-</section>
-
-<section id="game" class="panel hide">
-  <div class="small" id="progress"></div>
-  <div class="question" id="qtext"></div>
-  <div id="choices"></div>
-  <div class="feedback" id="feedback"></div>
-</section>
-
-<section id="result" class="panel hide hero">
-
-  <h1>شاطر يا حبيبي! 💗</h1>
-
-  <div class="score">15 / 15 🏆</div>
-
-  <h2 style="color:#ed4c98">
-    كوووووتي وصلت للمرحلة الأخيرة 🥹❤️
-  </h2>
-
-  <div class="final-photos">
-    <img src="file_00000000d1008210ad6effe2c5100b71.png"
-         alt="صورتنا الأولى">
-
-    <img src="file_000000001f2c8210b04be812a132b1cd.png"
-         alt="صورتنا الثانية">
-  </div>
-
-  <div class="love-message">
-
-كوووووتي وصلت للمرحله الاخيره وهيا المسدج بتاعتى انا طبعا كل مره ببعتلك مسدج دايركت المره دييي انت اللى وصلتلها بايدك ىعرفس خدت كام مره طظ فيك😅بس بحبك وانت عندي اغلي ما ف الدنيا انت عارف ان عسان اعمل جو اللينك وكدا يعنى خد وقت اد ايي رهيب😅بس فداك اهم حاجه كل حاجه جديده معاك واحساسى وانا بعمله ليك مبسوطه♥️🫶🏻
-
-يا حبيبي يا كل حياتي
-
-بص انا عارفة ان الكلام قليل اوي على اللي جوايا ليك بس انا عايزة اقولك اني بحبك حب عمري ما حبيته لحد في الدنيا حب كبير اوي اكبر من كلام الدنيا كله
-
-انت الراجل اللي بتمناه ف حياتى وعمرى كله بجد انت الحلم اللي نفسي يتحقق، انت الأمان اللي بدور عليه طول عمري لقيته في حضنك انت وبس♥️🦕 
-
-لما بكون زعلانة كلمة واحدة منك بتنسيني الدنيا كلها ولما بكون مبسوطة اول واحد بيجي في بالي هو انت علشان افرح معاك
-
-ضحكتك عندي بالدنيا واللع وصوتك بيطمن قلبي وعيونك انا بدوب فيهم كل يوم اكتر من اليوم اللي قبله.
-
-انا مش عايزة حاجة من الدنيا غيرك انت ولا عايزة غير اني افضل جنبك طول العمر، نكبر سوا ونعجز سوا وايدينا في ايدين بعض.
-
-انت مش مجرد حبيب، انت روحي اللي عايشة بيها من غيرك انا ولا حاجة.
-
-خليك عارف انك مهما بعدت ومهما حصل، هتفضل اغلى واحن واطيب حد في قلبي وعمري ما هحب حد قدك ربنا يخليك ليا يحياتى ♥️🫶🏻
-
-<div class="last">
-بحبك اوي اوي اوي يا حياتي ويا كل دنيتي ❤️
-</div>
-
-  </div>
-
-  <div class="music">
-    <p>🎀 وأخيرًا... أغنيتنا ليك ❤️</p>
-
-    <button id="musicButton" onclick="toggleMusic()">
-      ▶️ شغّل أغنيتنا
-    </button>
-
-    <audio id="loveSong"
-      src="Bahebak Bamoot Feek(MP3_160K).mp3"
-      preload="none">
-    </audio>
-  </div>
-
-</section>
-</div>
-
+:root{--pink:#ff72ad;--deep:#8e174d;--pale:#fff0f6;--white:#fff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at top,#fff 0,#ffe0ed 45%,#ffc0d9 100%);color:#64213f;display:flex;align-items:center;justify-content:center;padding:18px}
+.wrap{width:min(100%,620px);background:#ffffffed;border:2px solid #ffc0d9;border-radius:28px;padding:22px;box-shadow:0 12px 35px #b83d7040;text-align:center}
+h1{color:var(--deep);margin:8px 0 14px}.sub{color:#9b5273}.hero{width:100%;max-height:330px;object-fit:cover;border-radius:20px;margin:10px 0 16px}.btn{border:0;border-radius:18px;background:var(--pink);color:white;padding:13px 22px;font-size:17px;font-weight:bold;cursor:pointer;margin:7px}.btn.alt{background:#a52c65}.choices{display:grid;gap:10px;margin:18px 0}.choice{background:#fff4f8;border:2px solid #ffc0d9;color:#702447;padding:13px;border-radius:15px;font-size:16px;cursor:pointer}.choice:active,.btn:active{transform:scale(.98)}.msg{min-height:30px;font-weight:bold;color:var(--deep)}.progress{height:9px;background:#ffe0ed;border-radius:20px;overflow:hidden;margin:15px 0}.bar{height:100%;width:0;background:#ed5798;transition:.3s}.hidden{display:none!important}.mapgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.station{background:#fff1f7;border:2px solid #ffc0d9;border-radius:18px;padding:12px;cursor:pointer}.station img{width:100%;height:115px;object-fit:cover;border-radius:12px}.station b{display:block;margin-top:8px}.memory-img{width:100%;max-height:300px;object-fit:cover;border-radius:18px;margin:12px 0}.gift{font-size:85px;animation:bob 1.2s infinite alternate}@keyframes bob{to{transform:translateY(-10px) rotate(4deg)}}#count{font-size:60px;color:#e94b91;font-weight:bold}video{width:100%;border-radius:18px;margin-top:12px}audio{width:100%;margin:12px 0}.small{font-size:13px;color:#9c6680}
+@media(max-width:420px){.wrap{padding:16px}.mapgrid{gap:8px}.station{padding:8px}.station img{height:90px}}
+</style></head>
+<body><main class="wrap">
+<section id="start"><h1> Nona's Quiz 💗</h1><p class="sub">يلا نشوف فاكرني قد إيه؟ 🥹</p><img class="hero" src="file_00000000d1008210ad6effe2c5100b71.png" alt="صورتنا"><button class="btn" onclick="begin()">يلا نبدأ 💗</button></section>
+<section id="quiz" class="hidden"><h1>سؤال <span id="num">1</span> من 16</h1><div class="progress"><div class="bar" id="bar"></div></div><h2 id="question"></h2><div class="choices" id="choices"></div><div class="msg" id="feedback"></div></section>
+<section id="map" class="hidden"><h1>خريطة ذكرياتنا 🗺️💗</h1><p>كل محطة وراها ذكرى حلوة لينا</p><div class="mapgrid">
+<div class="station" onclick="showMemory(0)"><img src="roby-marina.jpg" alt="حفلة روبي"><b>🎤 حفلة روبي – مارينا دلتا</b></div>
+<div class="station" onclick="showMemory(1)"><img src="marina-sea.jpg" alt="بحر مارينا"><b>🌊 بحر مارينا دلتا</b></div>
+<div class="station" onclick="showMemory(2)"><img src="aboudy-burger.jpg" alt="برجر"><b>🍔 عبودي برجر</b></div>
+<div class="station" onclick="showMemory(3)"><img src="khalifa-street.jpg" alt="شارع الخليفة"><b>📍 شارع الخليفة</b></div>
+</div><button class="btn" onclick="goGift()">خلصنا الذكريات؟ افتح هديتك 🎁</button></section>
+<section id="memory" class="hidden"><h1 id="memoryTitle"></h1><img id="memoryImage" class="memory-img" src="" alt="ذكرى"><p id="memoryCaption"></p><button class="btn" onclick="backMap()">رجوع للخريطة</button></section>
+<section id="gift" class="hidden"><h1>مستعد لهديتك؟ 🎀</h1><div class="gift">🎁</div><p>الهدية مستنياك يا حبيبي</p><button class="btn" onclick="countdown()">افتح هديتك يا حبيبي 🎁</button><div id="count" class="hidden"></div></section>
+<section id="videoPage" class="hidden"><h1>مفاجأتك 💗</h1><video id="giftVideo" src="Snapchat-34717589.mp4" controls playsinline preload="metadata" onended="showEnding()"></video><button class="btn" onclick="showEnding()">كمّل للنهاية</button></section>
+<section id="ending" class="hidden"><img class="hero" src="file_000000001f2c8210b04be812a132b1cd.png" alt="صورة النهاية"><audio controls preload="metadata"><source src="Bahebak Bamoot Feek(MP3_160K).mp3" type="audio/mpeg"></audio></section>
+</main>
 <script>
-const questions = [
-
-{
-  q:'إيه أكتر أكلة بحبها؟',
-  a:['برجر','بيتزا','شاورما'],
-  c:[1]
-},
-
-{
-  q:'لو جيت في يوم وقلتلك تعبانة ومش قادرة أعمل أكل، هتعمل إيه؟',
-  a:[
-    'أنا جعان قومي اعملي أي حاجة',
-    'ارتاحي وهنطلب أكل',
-    'هعمل أنا وناكل سوا',
-    'هروح آكل عند ماما وأسيبك'
-  ],
-  c:[1,2]
-},
-
-{
-  q:'لو اتخانقنا قبل ما ننام، هتعمل إيه؟',
-  a:[
-    'تنام عادي',
-    'تصالحني',
-    'تنساني أبداً أنا',
-    'تفضل تتخانق'
-  ],
-  c:[1]
-},
-
-{
-  q:'لو أنا تعبانة ومحتاجة اهتمام؟',
-  a:[
-    'تجيبلي دوا وتفضل جنبي',
-    'هتنام ولما تصحى تطمن',
-    'هتنادي لحد يفضل معايا وتمشي'
-  ],
-  c:[0]
-},
-
-{
-  q:'لو معاك فلوس تكفي هدية واحدة ليا، هتختار إيه؟',
-  a:[
-    'برفان',
-    'حاجة رومانسية فيها ذكرى لينا',
-    'هدية عادية',
-    'هتجيب سجاير وهتفكسني'
-  ],
-  c:[1]
-},
-
-{
-  q:'لو عندي يوم وحش، إيه أكتر حاجة هحتاجها منك؟',
-  a:[
-    'تسمعني وتطمني',
-    'تسيبني لوحدي',
-    'تغير الموضوع'
-  ],
-  c:[0]
-},
-
-{
-  q:'إيه أكتر حاجة ممكن تزعلني منك؟',
-  a:[
-    'إنك تتجاهلني',
-    'إنك تخرج مع صحابك',
-    'إنك متخرجنيش',
-    'إنك تضربني جامد وتوجعني'
-  ],
-  c:[0]
-},
-
-{
-  q:'لو كنت زعلانة، إيه أكتر حاجة هتعملها؟',
-  a:[
-    'تحضني وتسمعني',
-    'تضحك عليا',
-    'تسيبني لحد ما أخلص عياط',
-    'هتقولي إنتي مكبرة الموضوع وتسيبني'
-  ],
-  c:[0]
-},
-
-{
-  q:'إيه أكتر حاجة بتشدني في ملامحك؟',
-  a:[
-    'عيونك',
-    'شفايفك',
-    'شنبك'
-  ],
-  c:[1]
-},
-
-{
-  q:'بتحبني قد إيه؟',
-  a:[
-    'بحبك',
-    'بحبك أوي',
-    'بحبك أوي وموت فيكي'
-  ],
-  c:[2]
-},
-
-{
-  q:'لو سألتك تحب تاكل إيه النهارده لما نتجوز؟',
-  a:[
-    'اعملي اللي تحبيه',
-    'هتطلب حاجة',
-    'هتقولي أي حاجة عادي',
-    'هتقولي هناكل برا'
-  ],
-  c:[0,1]
-},
-
-{
-  q:'إيه أكتر لون بتحبه عليا؟',
-  a:[
-    'أحمر',
-    'أسود',
-    'بني',
-    'نبيتي',
-    'أبيض'
-  ],
-  c:[3,4]
-},
-
-{
-  q:'عاوز تسافر فين معايا؟',
-  a:[
-    'شرم',
-    'الغردقة',
-    'باريس',
-    'مطروح',
-    'أي حاجة معاكي حلوة يحبيب'
-  ],
-  c:[4]
-},
-
-{
-  q:'شوفنا بعد يوم إيه؟',
-  a:[
-    '4',
-    '7',
-    '8',
-    '1',
-    '10'
-  ],
-  c:[3]
-},
-
-{
-  q:'نفسك تحضر معايا حفلة لمين؟',
-  a:[
-    'رامي صبري',
-    'عمرو',
-    'توليت',
-    'حد تاني'
-  ],
-  c:[0]
-}
-
+const questions=[
+{q:'إيه أكتر أكلة بحبها؟',a:['برجر','بيتزا','شاورما'],c:[1]},
+{q:'لو جيت في يوم وقلتلك تعبانة ومش قادرة أعمل أكل، هتعمل إيه؟',a:['أنا جعان قومي اعملي أي حاجة','ارتاحي وهنطلب أكل','هعمل أنا وناكل سوا','هروح آكل عند ماما وأسيبك'],c:[1,2]},
+{q:'لو اتخانقنا قبل ما ننام، هتعمل إيه؟',a:['تنام عادي','تصالحني','تنساني أبداً أنا','تفضل تتخانق'],c:[1]},
+{q:'لو أنا تعبانة ومحتاجة اهتمام؟',a:['تجيبلي دوا وتفضل جنبي','هتنام ولما تصحى تطمن','هتنادي لحد يفضل معايا وتمشي'],c:[0]},
+{q:'لو معاك فلوس تكفي هدية واحدة ليا، هتختار إيه؟',a:['برفان','حاجة رومانسية فيها ذكرى لينا','هدية عادية','هتجيب سجاير وهتفكسني'],c:[1]},
+{q:'لو عندي يوم وحش، إيه أكتر حاجة هحتاجها منك؟',a:['تسمعني وتطمني','تسيبني لوحدي','تغير الموضوع'],c:[0]},
+{q:'إيه أكتر حاجة ممكن تزعلني منك؟',a:['إنك تتجاهلني','تخرج مع صحابك','متخرجنيش','تضربني جامد وتوجعني'],c:[0]},
+{q:'لو كنت زعلانة، إيه أكتر حاجة هتعملها؟',a:['تحضني وتسمعني','تضحك عليا','تسيبني لحد ما أخلص عياط','تقولي إنتي مكبرة الموضوع وتسيبني'],c:[0]},
+{q:'إيه أكتر حاجة بتشدني في ملامحك؟',a:['عيونك','شفايفك','شنبك'],c:[1]},
+{q:'بتحبني قد إيه؟',a:['بحبك','بحبك أوي','بحبك أوي وموت فيكي'],c:[2]},
+{q:'لو سألتك تحب تاكل إيه النهارده لما نتجوز؟',a:['اعملي اللي تحبيه','هتطلب حاجة','هتقولي أي حاجة عادي','هتقولي هناكل برا'],c:[0,1]},
+{q:'إيه أكتر لون بتحبه عليا؟',a:['أحمر','أسود','بني','نبيتي','أبيض'],c:[3,4]},
+{q:'عاوز تسافر فين معايا؟',a:['شرم','الغردقة','باريس','مطروح','أي حاجة معاكي حلوة يا حبيب'],c:[4]},
+{q:'شوفنا بعد يوم إيه؟',a:['4','7','8','1','10'],c:[3]},
+{q:'نفسك تحضر معايا حفلة لمين؟',a:['رامي صبري','عمرو','توليت','حد تاني'],c:[0]},
+{q:'سؤال مفاجأة 💗 لو رجع بيك الزمن، هتختارني تاني؟',a:['كل مرة هختارك','أكيد هختار نفسي 😂'],c:[0]}
 ];
+const memories=[
+{title:'حفلة روبي – مارينا دلتا',img:'roby-marina.jpg',caption:'مش فاكرة الأغاني قد ما فاكرة إحساسي وأنا عيني في عينك 🥹💗'},
+{title:'بحر مارينا دلتا',img:'marina-sea.jpg',caption:'وسط الشمس والبحر، مكنتش شايفة غيرك وإيدك في إيدي ❤️'},
+{title:'عبودي برجر',img:'aboudy-burger.jpg',caption:'أحلى برجر كان طعمه أحلى عشان كنت باكله معاك 🥹❤️'},
+{title:'شارع الخليفة – كفر الشيخ',img:'khalifa-street.jpg',caption:'الشارع ده شاهد على أحلى بوسة 😏♥️'}
+];
+let current=0,wrong=0;
+function show(id){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
+function begin(){current=0;show('quiz');render()}
+function render(){let q=questions[current];document.getElementById('num').textContent=current+1;document.getElementById('bar').style.width=(current/questions.length*100)+'%';document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent='';let box=document.getElementById('choices');box.innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=a;b.onclick=()=>answer(i);box.appendChild(b)})}
+function answer(i){let q=questions[current];let f=document.getElementById('feedback');if(q.c.includes(i)){f.textContent='قلب نهال يكوتي ❤️';document.querySelectorAll('.choice').forEach(b=>b.disabled=true);setTimeout(()=>{current++;wrong=0;if(current<questions.length)render();else show('map')},850)}else{wrong++;f.textContent=wrong===1?'طظ فيك 😂 حاول تاني':'حاول تاني يا حيوان 😂';if(wrong>=2)wrong=0}}
+function showMemory(i){let m=memories[i];document.getElementById('memoryTitle').textContent=m.title;document.getElementById('memoryImage').src=m.img;document.getElementById('memoryCaption').textContent=m.caption;show('memory')}
+function backMap(){show('map')}
+function goGift(){show('gift')}
+function countdown(){let el=document.getElementById('count');el.classList.remove('hidden');let n=5;el.textContent=n;let timer=setInterval(()=>{n--;if(n>0)el.textContent=n;else{clearInterval(timer);show('videoPage');let v=document.getElementById('giftVideo');v.play().catch(()=>{})}},1000)}
+function showEnding(){let v=document.getElementById('giftVideo');v.pause();show('ending')}
+</script></body></html>
 
-let current = 0;
-let wrongCount = 0;
-
-function begin(){
-  current = 0;
-  wrongCount = 0;
-
-  document.getElementById('start').classList.add('hide');
-  document.getElementById('result').classList.add('hide');
-  document.getElementById('game').classList.remove('hide');
-
-  showQ();
-}
-
-function showQ(){
-  const q = questions[current];
-
-  document.getElementById('progress').textContent =
-    `السؤال ${current + 1} من ${questions.length}`;
-
-  document.getElementById('qtext').textContent = q.q;
-  document.getElementById('feedback').textContent = '';
-
-  const box = document.getElementById('choices');
-  box.innerHTML = '';
-
-  q.a.forEach((answer,index)=>{
-    const button = document.createElement('button');
-
-    button.className = 'choice';
-    button.textContent = answer;
-    button.onclick = ()=>answerQuestion(index);
-
-    box.appendChild(button);
-  });
-}
-
-function answerQuestion(index){
-  const q = questions[current];
-
-  if(!q.c.includes(index)){
-    wrongCount++;
-
-    document.getElementById('feedback').textContent =
-      'طظ فيك 😂 حاول تاني';
-
-    return;
-  }
-
-  wrongCount = 0;
-  current++;
-
-  if(current === questions.length){
-    document.getElementById('game').classList.add('hide');
-    document.getElementById('result').classList.remove('hide');
-  }else{
-    showQ();
-  }
-}
-
-function toggleMusic(){
-  const song = document.getElementById('loveSong');
-  const button = document.getElementById('musicButton');
-
-  if(song.paused){
-    song.play().then(()=>{
-      button.textContent = '⏸ إيقاف الأغنية';
-    }).catch(()=>{
-      button.textContent = 'تعذر التشغيل - راجعي ملف الأغنية';
-    });
-  }else{
-    song.pause();
-    button.textContent = '▶️ شغّل أغنيتنا';
-  }
-}
-
-document.getElementById('loveSong').addEventListener('ended',()=>{
-  document.getElementById('musicButton').textContent =
-    '▶️ شغّل أغنيتنا';
-});
-</script>
-
-</body>
-</html>
 
