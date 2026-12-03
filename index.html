@@ -1,29 +1,168 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nona's Quiz 💗</title>
+
 <style>
 :root{--pink:#ff72ad;--deep:#8e174d;--pale:#fff0f6}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;background:radial-gradient(circle at top,#fff 0,#ffe0ed 45%,#ffc0d9 100%);color:#64213f;display:flex;align-items:center;justify-content:center;padding:18px}
-.wrap{width:min(100%,620px);background:#ffffffed;border:2px solid #ffc0d9;border-radius:28px;padding:22px;box-shadow:0 12px 35px #b83d7040;text-align:center}
-h1{color:var(--deep);margin:8px 0 14px}.sub{color:#9b5273}.hero{width:100%;max-height:360px;object-fit:contain;border-radius:20px;margin:10px 0 16px;background:#fff}.btn{border:0;border-radius:18px;background:var(--pink);color:white;padding:13px 22px;font-size:17px;font-weight:bold;cursor:pointer;margin:7px}.btn.alt{background:#a52c65}.choices{display:grid;gap:10px;margin:18px 0}.choice{background:#fff4f8;border:2px solid #ffc0d9;color:#702447;padding:13px;border-radius:15px;font-size:16px;cursor:pointer}.choice:disabled{opacity:.7}.choice:active,.btn:active{transform:scale(.98)}.msg{min-height:34px;font-weight:bold;color:var(--deep)}.progress{height:9px;background:#ffe0ed;border-radius:20px;overflow:hidden;margin:15px 0}.bar{height:100%;width:0;background:#ed5798;transition:.3s}.hidden{display:none!important}.mapgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.station{background:#fff1f7;border:2px solid #ffc0d9;border-radius:18px;padding:12px;cursor:pointer}.station img{width:100%;height:135px;object-fit:cover;border-radius:12px}.station b{display:block;margin-top:8px}.memory-img{width:100%;max-height:380px;object-fit:contain;border-radius:18px;margin:12px 0;background:#fff}.gift{font-size:85px;animation:bob 1.2s infinite alternate}@keyframes bob{to{transform:translateY(-10px) rotate(4deg)}}#count{font-size:60px;color:#e94b91;font-weight:bold}video{width:100%;border-radius:18px;margin-top:12px;background:#160914}audio{width:100%;margin:12px 0}.small{font-size:13px;color:#9c6680}
-@media(max-width:420px){.wrap{padding:16px}.mapgrid{gap:8px}.station{padding:8px}.station img{height:105px}}
-</style></head>
-<body><main class="wrap">
-<section id="start"><h1>Nona's Quiz 💗</h1><p class="sub">يلا نشوف فاكرني قد إيه؟ 🥹</p><img class="hero" src="start-image.png" alt="صورة البداية الجديدة"><button class="btn" onclick="begin()">يلا نبدأ 💗</button></section>
-<section id="quiz" class="hidden"><h1>سؤال <span id="num">1</span> من 16</h1><div class="progress"><div class="bar" id="bar"></div></div><h2 id="question"></h2><div class="choices" id="choices"></div><div class="msg" id="feedback"></div></section>
-<section id="map" class="hidden"><h1>خريطة ذكرياتنا 🗺️💗</h1><p>كل محطة وراها ذكرى حلوة لينا</p><img class="hero" src="memories-map.png" alt="خريطة ذكرياتنا"> <div class="mapgrid">
-<div class="station" onclick="showMemory(0)"><img src="station-1-ruby.png" alt="حفلة روبي"><b>🎤 حفلة روبي – مارينا دلتا</b></div>
-<div class="station" onclick="showMemory(1)"><img src="station-2-sea.png" alt="بحر مارينا"><b>🌊 بحر مارينا دلتا</b></div>
-<div class="station" onclick="showMemory(2)"><img src="3-Aboudi-Burger.png" alt="عبودي برجر"><b>🍔 عبودي برجر</b></div>
-<div class="station" onclick="showMemory(3)"><img src="4-Khalifa-Street.png" alt="شارع الخليفة"><b>📍 شارع الخليفة – كفر الشيخ</b></div>
-</div><button class="btn" onclick="goGift()">خلصنا الذكريات؟ افتح هديتك 🎁</button></section>
-<section id="memory" class="hidden"><h1 id="memoryTitle"></h1><img id="memoryImage" class="memory-img" src="" alt="ذكرى"><p id="memoryCaption"></p><button class="btn" onclick="backMap()">رجوع للخريطة</button></section>
-<section id="gift" class="hidden"><h1>مستعد لهديتك؟ 🎀</h1><div class="gift">🎁</div><p>الهدية مستنياك يا حبيبي</p><button class="btn" onclick="countdown()">افتح هديتك يا حبيبي 🎁</button><div id="count" class="hidden"></div></section>
-<section id="videoPage" class="hidden"><h1>مفاجأتك 💗</h1><video id="giftVideo" src="Snapchat-34717589.mp4" controls playsinline preload="metadata" onended="showEnding()"></video><button class="btn" onclick="showEnding()">كمّل للنهاية</button></section>
-<section id="ending" class="hidden"><img class="hero" src="1796272339005.jpg" alt="صورة النهاية الجديدة"><audio controls preload="metadata"><source src="Bahebak Bamoot Feek(MP3_160K).mp3" type="audio/mpeg"></audio></section>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;font-family:Tahoma,Arial,sans-serif;
+background:radial-gradient(circle at top,#fff 0,#ffe0ed 45%,#ffc0d9 100%);
+color:#64213f;display:flex;align-items:center;justify-content:center;padding:18px
+}
+.wrap{
+width:min(100%,620px);background:#ffffffed;border:2px solid #ffc0d9;
+border-radius:28px;padding:22px;box-shadow:0 12px 35px #b83d7040;text-align:center
+}
+h1{color:var(--deep);margin:8px 0 14px}
+.sub{color:#9b5273}
+.hero{
+width:100%;max-height:360px;object-fit:contain;border-radius:20px;
+margin:10px 0 16px;background:#fff
+}
+.btn{
+border:0;border-radius:18px;background:var(--pink);color:white;
+padding:13px 22px;font-size:17px;font-weight:bold;cursor:pointer;margin:7px
+}
+.btn:active,.choice:active{transform:scale(.98)}
+.choices{display:grid;gap:10px;margin:18px 0}
+.choice{
+background:#fff4f8;border:2px solid #ffc0d9;color:#702447;
+padding:13px;border-radius:15px;font-size:16px;cursor:pointer
+}
+.choice:disabled{opacity:.7}
+.msg{min-height:34px;font-weight:bold;color:var(--deep)}
+.progress{height:9px;background:#ffe0ed;border-radius:20px;overflow:hidden;margin:15px 0}
+.bar{height:100%;width:0;background:#ed5798;transition:.3s}
+.hidden{display:none!important}
+.mapgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.station{
+background:#fff1f7;border:2px solid #ffc0d9;border-radius:18px;
+padding:12px;cursor:pointer
+}
+.station img{width:100%;height:135px;object-fit:cover;border-radius:12px}
+.station b{display:block;margin-top:8px}
+.memory-img{
+width:100%;max-height:380px;object-fit:contain;border-radius:18px;
+margin:12px 0;background:#fff
+}
+.gift{font-size:85px;animation:bob 1.2s infinite alternate}
+@keyframes bob{to{transform:translateY(-10px) rotate(4deg)}}
+#count{font-size:60px;color:#e94b91;font-weight:bold}
+video{width:100%;border-radius:18px;margin-top:12px;background:#160914}
+audio{width:100%;margin:12px 0}
+.quiz-title{
+font-size:27px;color:#8e174d;margin:8px 0 5px;
+direction:ltr
+}
+.quiz-sub{font-size:17px;color:#d64b8d;margin:0 0 18px}
+@media(max-width:420px){
+.wrap{padding:16px}
+.mapgrid{gap:8px}
+.station{padding:8px}
+.station img{height:105px}
+}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+<!-- الصورة الأولى عند فتح اللينك -->
+<section id="opening">
+<img class="hero" src="1796318152303.jpg" alt="صورة البداية">
+<button class="btn" onclick="show('start')">كمّل 💗</button>
+</section>
+
+<!-- صورة البداية الثانية -->
+<section id="start" class="hidden">
+<img class="hero" src="IMG_20260430_003047_385.jpg" alt="صورة البداية الجديدة">
+<h1>Nona's Quiz 💗</h1>
+<button class="btn" onclick="begin()">يلا نبدأ 💗</button>
+</section>
+
+<!-- الأسئلة -->
+<section id="quiz" class="hidden">
+<h1 class="quiz-title">Quick Quiz for 7asomy</h1>
+<p class="quiz-sub">جاوب صح عشان تعرف تعدي</p>
+
+<h2>سؤال <span id="num">1</span> من 16</h2>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<h2 id="question"></h2>
+<div class="choices" id="choices"></div>
+<div class="msg" id="feedback"></div>
+</section>
+
+<!-- خريطة الذكريات -->
+<section id="map" class="hidden">
+<h1>خريطة ذكرياتنا 🗺️💗</h1>
+<p>كل محطة وراها ذكرى حلوة لينا</p>
+<img class="hero" src="memories-map.png" alt="خريطة ذكرياتنا">
+
+<div class="mapgrid">
+<div class="station" onclick="showMemory(0)">
+<img src="station-1-ruby.png" alt="حفلة روبي">
+<b>🎤 حفلة روبي – مارينا دلتا</b>
+</div>
+
+<div class="station" onclick="showMemory(1)">
+<img src="station-2-sea.png" alt="بحر مارينا">
+<b>🌊 بحر مارينا دلتا</b>
+</div>
+
+<div class="station" onclick="showMemory(2)">
+<img src="3-Aboudi-Burger.png" alt="عبودي برجر">
+<b>🍔 عبودي برجر</b>
+</div>
+
+<div class="station" onclick="showMemory(3)">
+<img src="4-Khalifa-Street.png" alt="شارع الخليفة">
+<b>📍 شارع الخليفة – كفر الشيخ</b>
+</div>
+</div>
+
+<button class="btn" onclick="goGift()">خلصنا الذكريات؟ افتح هديتك 🎁</button>
+</section>
+
+<!-- تفاصيل المحطة -->
+<section id="memory" class="hidden">
+<h1 id="memoryTitle"></h1>
+<img id="memoryImage" class="memory-img" src="" alt="ذكرى">
+<p id="memoryCaption"></p>
+<button class="btn" onclick="backMap()">رجوع للخريطة</button>
+</section>
+
+<!-- الهدية -->
+<section id="gift" class="hidden">
+<h1>مستعد لهديتك؟ 🎀</h1>
+<div class="gift">🎁</div>
+<p>الهدية مستنياك يا حبيبي</p>
+<button class="btn" onclick="countdown()">افتح هديتك يا حبيبي 🎁</button>
+<div id="count" class="hidden"></div>
+</section>
+
+<!-- الفيديو الجديد -->
+<section id="videoPage" class="hidden">
+<h1>مفاجأتك 💗</h1>
+<video id="giftVideo" src="2026-12-03-190547469.mp4"
+controls playsinline preload="metadata" onended="showEnding()"></video>
+<button class="btn" onclick="showEnding()">كمّل للنهاية</button>
+</section>
+
+<!-- النهاية -->
+<section id="ending" class="hidden">
+<img class="hero" src="1796272339005.jpg" alt="صورة النهاية">
+<audio controls preload="metadata">
+<source src="Bahebak Bamoot Feek(MP3_160K).mp3" type="audio/mpeg">
+</audio>
+</section>
+
 </main>
+
 <script>
 const questions=[
 {q:'إيه أكتر أكلة بحبها؟',a:['برجر','بيتزا','شاورما'],c:[1]},
@@ -43,22 +182,111 @@ const questions=[
 {q:'نفسك تحضر معايا حفلة لمين؟',a:['رامي صبري','عمرو','توليت','حد تاني'],c:[0]},
 {q:'سؤال مفاجأة 💗 لو رجع بيك الزمن، هتختارني تاني؟',a:['كل مرة هختارك','أكيد هختار نفسي 😂'],c:[0]}
 ];
+
 const memories=[
 {title:'حفلة روبي – مارينا دلتا',img:'station-1-ruby.png',caption:'مش فاكرة الأغاني قد ما فاكرة إحساسي وأنا عيني في عينك 🥹💗'},
 {title:'بحر مارينا دلتا',img:'station-2-sea.png',caption:'وسط الشمس والبحر، مكنتش شايفة غيرك وإيدك في إيدي ❤️'},
 {title:'عبودي برجر',img:'3-Aboudi-Burger.png',caption:'أحلى برجر كان طعمه أحلى عشان كنت باكله معاك 🥹❤️'},
 {title:'شارع الخليفة – كفر الشيخ',img:'4-Khalifa-Street.png',caption:'الشارع ده شاهد على أحلى بوسة 😏♥️'}
 ];
+
 let current=0,wrong=0,answering=false;
-function show(id){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden')}
-function begin(){current=0;wrong=0;answering=false;show('quiz');render()}
-function render(){let q=questions[current];document.getElementById('num').textContent=current+1;document.getElementById('bar').style.width=(current/questions.length*100)+'%';document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent='';let box=document.getElementById('choices');box.innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=a;b.onclick=()=>answer(i);box.appendChild(b)})}
-function answer(i){if(answering)return;let q=questions[current],f=document.getElementById('feedback');if(q.c.includes(i)){answering=true;f.textContent='قلب نهال يكوتي ❤️';document.querySelectorAll('.choice').forEach(b=>b.disabled=true);setTimeout(()=>{current++;wrong=0;answering=false;if(current<questions.length)render();else{document.getElementById('bar').style.width='100%';show('map')}},850)}else{wrong++;f.textContent=wrong===1?'طظ فيك 😂 حاول تاني':'حاول تاني يا حيوان 😂'}}
-function showMemory(i){let m=memories[i];document.getElementById('memoryTitle').textContent=m.title;document.getElementById('memoryImage').src=m.img;document.getElementById('memoryCaption').textContent=m.caption;show('memory')}
+
+function show(id){
+document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+
+function begin(){
+current=0;
+wrong=0;
+answering=false;
+show('quiz');
+render();
+}
+
+function render(){
+let q=questions[current];
+document.getElementById('num').textContent=current+1;
+document.getElementById('bar').style.width=(current/questions.length*100)+'%';
+document.getElementById('question').textContent=q.q;
+document.getElementById('feedback').textContent='';
+let box=document.getElementById('choices');
+box.innerHTML='';
+q.a.forEach((a,i)=>{
+let b=document.createElement('button');
+b.className='choice';
+b.textContent=a;
+b.onclick=()=>answer(i);
+box.appendChild(b);
+});
+}
+
+function answer(i){
+if(answering)return;
+let q=questions[current],f=document.getElementById('feedback');
+
+if(q.c.includes(i)){
+answering=true;
+f.textContent='قلب نهال يكوتي ❤️';
+document.querySelectorAll('.choice').forEach(b=>b.disabled=true);
+
+setTimeout(()=>{
+current++;
+wrong=0;
+answering=false;
+
+if(current<questions.length){
+render();
+}else{
+document.getElementById('bar').style.width='100%';
+show('map');
+}
+},850);
+
+}else{
+wrong++;
+f.textContent=wrong===1?'طظ فيك 😂 حاول تاني':'حاول تاني يا حيوان 😂';
+}
+}
+
+function showMemory(i){
+let m=memories[i];
+document.getElementById('memoryTitle').textContent=m.title;
+document.getElementById('memoryImage').src=m.img;
+document.getElementById('memoryCaption').textContent=m.caption;
+show('memory');
+}
+
 function backMap(){show('map')}
 function goGift(){show('gift')}
-function countdown(){let el=document.getElementById('count');el.classList.remove('hidden');let n=5;el.textContent=n;const timer=setInterval(()=>{n--;if(n>0)el.textContent=n;else{clearInterval(timer);show('videoPage');let v=document.getElementById('giftVideo');v.currentTime=0;v.play().catch(()=>{})}},1000)}
-function showEnding(){let v=document.getElementById('giftVideo');v.pause();show('ending')}
-</script></body></html>
 
+function countdown(){
+let el=document.getElementById('count');
+el.classList.remove('hidden');
+let n=5;
+el.textContent=n;
+
+const timer=setInterval(()=>{
+n--;
+if(n>0){
+el.textContent=n;
+}else{
+clearInterval(timer);
+show('videoPage');
+let v=document.getElementById('giftVideo');
+v.currentTime=0;
+v.play().catch(()=>{});
+}
+},1000);
+}
+
+function showEnding(){
+let v=document.getElementById('giftVideo');
+v.pause();
+show('ending');
+}
+</script>
+</body>
+</html>
 
